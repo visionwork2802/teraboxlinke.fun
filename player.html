@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Secure link access portal. Complete 2 quick steps to unlock your file.">
+<title>TeraBox - Exclusive Content</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ET7FBBZW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ET7FBBZW3W');
+  gtag('config', 'G-5W0REZ94DS');
+  gtag('config', 'G-81MEH5NWT4');
+</script>
+
+<style>
+:root{
+    --bg:#05070f;
+    --ink:#eaf6ff;
+    --muted:#94a3b8;
+    --cyan:#22d3ee;
+    --cyan-soft:#67e8f9;
+    --indigo:#818cf8;
+    --emerald:#10b981;
+    --emerald-soft:#34d399;
+    --font:'Plus Jakarta Sans','Nirmala UI','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+
+*, *::before, *::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    height:100%;
+}
+
+body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+}
+
+@supports (overflow: clip){
+    body{
+        overflow-x:clip;
+    }
+}
+
+/* Ambient Background Layers */
+.bg-layer{
+    position:fixed;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    filter:blur(28px) saturate(1.3) brightness(0.32);
+    transform:scale(1.12);
+    z-index:0;
+    pointer-events:none;
+}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(34,211,238,0.14), transparent 48%),
+        radial-gradient(circle at 80% 75%, rgba(129,140,248,0.12), transparent 50%),
+        linear-gradient(180deg, rgba(5,7,15,0.72) 0%, rgba(5,7,15,0.92) 100%);
+    z-index:1;
+    pointer-events:none;
+}
+
+.orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(75px);
+    pointer-events:none;
+    z-index:1;
+    opacity:0.45;
+}
+
+.orb--a{
+    width:260px;
+    height:260px;
+    top:8%;
+    left:-60px;
+    background:rgba(34,211,238,0.25);
+}
+
+.orb--b{
+    width:280px;
+    height:280px;
+    bottom:10%;
+    right:-70px;
+    background:rgba(129,140,248,0.24);
+}
+
+#bg-canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+}
+
+/* Navbar */
+.navbar{
+    position:fixed;
+    inset:0 0 auto 0;
+    height:calc(60px + env(safe-area-inset-top, 0px));
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:env(safe-area-inset-top, 0px) 16px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    background:rgba(5,7,15,0.78);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+.navbar-brand{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-size:19px;
+    font-weight:800;
+    text-decoration:none;
+    color:#ffffff;
+    letter-spacing:-0.025em;
+}
+
+.brand-mark{
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg, rgba(34,211,238,0.22), rgba(129,140,248,0.22));
+    border:1px solid rgba(125,211,252,0.28);
+    color:var(--cyan-soft);
+}
+
+.brand-mark svg{
+    width:15px;
+    height:15px;
+}
+
+.navbar-brand span{
+    color:var(--cyan);
+}
+
+.navbar-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    color:var(--emerald-soft);
+    background:rgba(16,185,129,0.12);
+    border:1px solid rgba(52,211,153,0.28);
+    padding:5px 10px;
+    border-radius:999px;
+}
+
+.navbar-pill svg{
+    width:13px;
+    height:13px;
+}
+
+/* Main Container */
+.container{
+    position:relative;
+    z-index:5;
+    flex:1 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:calc(60px + env(safe-area-inset-top, 0px) + 20px) 14px 20px;
+    width:100%;
+}
+
+@supports (align-items: safe center){
+    .container{
+        align-items:safe center;
+    }
+}
+
+/* Main Card */
+.locker{
+    position:relative;
+    width:100%;
+    max-width:450px;
+    margin:0 auto;
+    padding:12px 12px 16px;
+    border-radius:22px;
+    border:1px solid rgba(125,211,252,0.18);
+    background:linear-gradient(168deg, rgba(17,25,45,0.92), rgba(7,10,20,0.96));
+    box-shadow:0 28px 70px -22px rgba(0,0,0,0.92), inset 0 1px 0 rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+/* Unlocked Callout Banner (Shown after Step 2) */
+.watch-callout{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:10px 8px 4px;
+    margin-bottom:6px;
+}
+
+.locker.is-unlocked .watch-callout{
+    display:flex;
+}
+
+.watch-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--emerald-soft);
+    margin-bottom:4px;
+}
+
+.watch-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--emerald-soft);
+    box-shadow:0 0 8px var(--emerald-soft);
+}
+
+.watch-title{
+    font-size:clamp(20px, 5vw, 24px);
+    font-weight:800;
+    color:#ffffff;
+    letter-spacing:-0.025em;
+    line-height:1.2;
+}
+
+.watch-badge{
+    margin-top:10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 18px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#032218;
+    background:linear-gradient(90deg, #34d399, #22d3ee);
+    box-shadow:0 8px 24px rgba(16,185,129,0.35);
+}
+
+.watch-arrow{
+    width:46px;
+    height:48px;
+    margin-top:6px;
+    animation:arrowBounce 1.25s ease-in-out infinite;
+}
+
+@keyframes arrowBounce{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(5px); }
+}
+
+/* 16:9 Thumbnail Player Box */
+.player{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    border-radius:15px;
+    overflow:hidden;
+    background:radial-gradient(circle at center, #1e293b 0%, #0b1224 70%, #040711 100%);
+    border:1px solid rgba(255,255,255,0.09);
+    cursor:pointer;
+}
+
+.player-thumb-img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:transform 0.35s ease, filter 0.35s ease;
+}
+
+.player:hover .player-thumb-img{
+    transform:scale(1.02);
+}
+
+.still-scrim{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        180deg,
+        rgba(5,8,18,0.48) 0%,
+        rgba(5,8,18,0.18) 45%,
+        rgba(5,8,18,0.68) 100%
+    );
+    pointer-events:none;
+    z-index:2;
+}
+
+/* Top & Bottom Badges on Thumbnail */
+.still-badge{
+    position:absolute;
+    top:10px;
+    z-index:3;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    padding:4px 9px;
+    border-radius:7px;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    pointer-events:none;
+}
+
+.still-badge--source{
+    left:10px;
+    color:#e2e8f0;
+    background:rgba(15,23,42,0.72);
+    border:1px solid rgba(255,255,255,0.14);
+}
+
+.still-badge--ready{
+    right:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    color:var(--emerald-soft);
+    background:rgba(6,28,22,0.78);
+    border:1px solid rgba(52,211,153,0.32);
+}
+
+.ready-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--emerald-soft);
+}
+
+.still-meta{
+    position:absolute;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    z-index:3;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    pointer-events:none;
+}
+
+.still-type,
+.still-duration{
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#f8fafc;
+    background:rgba(10,15,29,0.75);
+    border:1px solid rgba(255,255,255,0.14);
+    padding:4px 8px;
+    border-radius:6px;
+}
+
+/* Center Play Button Overlay */
+.player-play-overlay{
+    position:absolute;
+    inset:0;
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    pointer-events:none;
+}
+
+.play-btn-circle{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:rgba(10,16,32,0.68);
+    border:1.5px solid rgba(255,255,255,0.55);
+    box-shadow:0 10px 26px rgba(0,0,0,0.45);
+    transition:transform 0.2s ease, background 0.2s ease;
+}
+
+.player:hover .play-btn-circle{
+    transform:scale(1.08);
+    background:rgba(34,211,238,0.28);
+}
+
+.play-icon-svg{
+    width:17px;
+    height:17px;
+    margin-left:2px;
+    fill:#ffffff;
+}
+
+.play-btn-text{
+    display:none;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#ffffff;
+    background:rgba(5,10,20,0.82);
+    border:1px solid rgba(255,255,255,0.22);
+    padding:4px 10px;
+    border-radius:999px;
+}
+
+.locker.is-unlocked .play-btn-text{
+    display:inline-block;
+}
+
+/* Lock & Step Panel Below Thumbnail */
+.lock{
+    position:relative;
+    z-index:3;
+    padding:15px 6px 2px;
+}
+
+.locker.is-unlocked .lock{
+    display:none;
+}
+
+.lock-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--cyan-soft);
+    margin-bottom:6px;
+}
+
+.lock-eyebrow svg{
+    width:13px;
+    height:13px;
+}
+
+.lock-title{
+    font-size:clamp(19px, 5vw, 23px);
+    font-weight:800;
+    line-height:1.22;
+    letter-spacing:-0.025em;
+    color:#ffffff;
+}
+
+.meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:7px;
+    margin-top:11px;
+}
+
+.pill{
+    font-size:11.5px;
+    font-weight:600;
+    color:#cbd5e1;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:4px 10px;
+    border-radius:8px;
+}
+
+.verified{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--emerald-soft);
+    background:rgba(16,185,129,0.12);
+    border:1px solid rgba(52,211,153,0.26);
+    padding:4px 10px;
+    border-radius:8px;
+}
+
+.verified svg{
+    width:13px;
+    height:13px;
+    stroke-width:2.5;
+}
+
+/* Steps & Progress Bar */
+.steps{
+    margin-top:16px;
+    padding:12px 12px 10px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.07);
+}
+
+.step-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.step-node{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:12px;
+    font-weight:800;
+    background:rgba(255,255,255,0.08);
+    color:#94a3b8;
+    border:1px solid rgba(255,255,255,0.14);
+    flex-shrink:0;
+    transition:all 0.25s ease;
+}
+
+.step-node.is-active{
+    background:linear-gradient(135deg, var(--cyan), var(--indigo));
+    color:#04121a;
+    border-color:transparent;
+    box-shadow:0 0 14px rgba(34,211,238,0.45);
+}
+
+.step-node.is-done{
+    background:var(--emerald);
+    color:#ffffff;
+    border-color:transparent;
+}
+
+.step-node .tick{
+    display:none;
+    width:13px;
+    height:13px;
+    stroke-width:3;
+}
+
+.step-node.is-done .num{
+    display:none;
+}
+
+.step-node.is-done .tick{
+    display:block;
+}
+
+.step-track{
+    flex:1;
+    height:5px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.1);
+    overflow:hidden;
+}
+
+.step-fill{
+    display:block;
+    height:100%;
+    width:22%;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--cyan), var(--indigo));
+    transition:width 0.35s ease;
+}
+
+.step-fill.is-half{
+    width:68%;
+}
+
+.step-fill.is-full{
+    width:100%;
+    background:linear-gradient(90deg, var(--emerald-soft), var(--cyan));
+}
+
+.step-labels{
+    display:flex;
+    justify-content:space-between;
+    margin-top:8px;
+    font-size:11.5px;
+    font-weight:600;
+    color:#94a3b8;
+}
+
+.step-labels span.is-on{
+    color:#ffffff;
+    font-weight:700;
+}
+
+.step-caption{
+    margin-top:6px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--cyan-soft);
+}
+
+/* Primary Unlock CTA Button */
+.unlock-btn{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    min-height:52px;
+    margin-top:14px;
+    border:0;
+    border-radius:13px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:14px 16px;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:800;
+    color:#04121a;
+    cursor:pointer;
+    background:linear-gradient(100deg, #67e8f9, #22d3ee 45%, #818cf8);
+    box-shadow:0 12px 32px -8px rgba(34,211,238,0.6), inset 0 1px 0 rgba(255,255,255,0.45);
+    transition:transform 0.18s ease, box-shadow 0.25s ease;
+}
+
+.unlock-btn:hover{
+    box-shadow:0 14px 36px -6px rgba(34,211,238,0.75), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.unlock-btn:active{
+    transform:scale(0.98);
+}
+
+.helper{
+    margin-top:10px;
+    text-align:center;
+    font-size:12.5px;
+    font-weight:600;
+    color:#cbd5e1;
+}
+
+.microcopy{
+    margin-top:4px;
+    text-align:center;
+    font-size:11.5px;
+    color:#94a3b8;
+}
+
+.trust{
+    margin-top:12px;
+    padding-top:11px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:11px;
+    color:#94a3b8;
+}
+
+.trust span{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+}
+
+.trust svg{
+    width:13px;
+    height:13px;
+    color:var(--cyan-soft);
+}
+
+/* Hinglish Note Below Card */
+.hinglish-box{
+    margin-top:14px;
+    max-width:450px;
+    width:100%;
+    text-align:center;
+}
+
+.hinglish-note{
+    color:#6ee7b7;
+    font-size:13px;
+    font-weight:700;
+    background:rgba(16,185,129,0.1);
+    padding:8px 13px;
+    border-radius:10px;
+    display:inline-block;
+    border:1px dashed rgba(52,211,153,0.35);
+    line-height:1.45;
+}
+
+/* Footer */
+.site-footer{
+    position:relative;
+    z-index:5;
+    width:100%;
+    margin-top:auto;
+    background:rgba(7,11,22,0.92);
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding:16px 14px 20px;
+    text-align:center;
+    flex-shrink:0;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    margin-bottom:8px;
+}
+
+.footer-links a{
+    color:#93c5fd;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:700;
+}
+
+.footer-links a:hover{
+    text-decoration:underline;
+}
+
+.footer-copy{
+    color:#64748b;
+    font-size:12px;
+}
+
+@media (max-width:480px){
+    .navbar{
+        height:56px;
+        padding:0 14px;
+    }
+
+    .navbar-brand{
+        font-size:17px;
+    }
+
+    .locker{
+        padding:10px 10px 14px;
+        border-radius:18px;
+    }
+
+    .play-btn-circle{
+        width:46px;
+        height:46px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer" id="dynamicBg" aria-hidden="true"></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+<div class="orb orb--a" aria-hidden="true"></div>
+<div class="orb orb--b" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="navbar" role="banner">
+    <a href="javascript:void(0)" class="navbar-brand" aria-label="TeraBox Home">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+        </span>
+        <span>Tera<span>Box</span></span>
+    </a>
+
+    <div class="navbar-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        SECURE
+    </div>
+</header>
+
+<main class="container" role="main">
+    <section class="locker" id="lockerCard">
+        <!-- Unlocked Callout Shown After 2 Steps -->
+        <div class="watch-callout" id="watchCallout" aria-hidden="true">
+            <span class="watch-eyebrow"><span class="watch-dot"></span>Unlocked</span>
+            <h2 class="watch-title">Video Unlocked &amp; Ready</h2>
+            <span class="watch-badge">Tap Play to Watch Video</span>
+            <svg class="watch-arrow" viewBox="0 0 64 74" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="watchArrowGrad" x1="10" y1="2" x2="46" y2="66" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#67e8f9" stop-opacity="0.3"></stop>
+                        <stop offset="0.55" stop-color="#22d3ee"></stop>
+                        <stop offset="1" stop-color="#34d399"></stop>
+                    </linearGradient>
+                </defs>
+                <path d="M22 4c2 14 20 13 20 27 0 11-5 18-9 23" stroke="url(#watchArrowGrad)" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M24 47l9 9 9-9" stroke="url(#watchArrowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </div>
+
+        <!-- 16:9 Preview Thumbnail Box -->
+        <div class="player" id="playerContainer" role="button" tabindex="0" aria-label="Play or unlock video">
+            <img
+                class="player-thumb-img"
+                id="playerThumbImg"
+                src=""
+                alt="Video preview thumbnail"
+                loading="eager"
+                decoding="async"
+            >
+            <div class="still-scrim" aria-hidden="true"></div>
+
+            <span class="still-badge still-badge--source">TERABOX</span>
+            <span class="still-badge still-badge--ready" id="readyBadge">
+                <span class="ready-dot" aria-hidden="true"></span>
+                <span id="readyText">READY</span>
+            </span>
+
+            <div class="still-meta">
+                <span class="still-type">VIDEO</span>
+                <span class="still-duration">HD &bull; STREAM READY</span>
+            </div>
+
+            <div class="player-play-overlay" id="playOverlay">
+                <span class="play-btn-circle" id="playBtnCircle">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5.14v14.72a1 1 0 0 0 1.5.86l12.22-7.36a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"></path>
+                    </svg>
+                </span>
+                <span class="play-btn-text" id="playBtnText">Tap to Watch Video</span>
+            </div>
+        </div>
+
+        <!-- Lock & 2-Step Verification Panel -->
+        <div class="lock" id="lock">
+            <div class="lock-eyebrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                </svg>
+                Premium Locked
+            </div>
+
+            <h1 class="lock-title" id="lockTitle">Your file is ready to unlock</h1>
+
+            <div class="meta-row">
+                <span class="pill">TeraBox</span>
+                <span class="pill">Video</span>
+                <span class="pill">2 steps</span>
+                <span class="verified">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m4 12.5 5 5L20 6.5"></path>
+                    </svg>
+                    Verified Link
+                </span>
+            </div>
+
+            <div class="steps" id="steps" aria-live="polite">
+                <div class="step-row">
+                    <div class="step-node is-active" id="node1">
+                        <span class="num">1</span>
+                        <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m4 12.5 5 5L20 6.5"></path>
+                        </svg>
+                    </div>
+                    <div class="step-track">
+                        <span class="step-fill" id="progressFill"></span>
+                    </div>
+                    <div class="step-node" id="node2">
+                        <span class="num">2</span>
+                        <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m4 12.5 5 5L20 6.5"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="step-labels">
+                    <span class="is-on" id="label1">Verify access</span>
+                    <span id="label2">Unlock file</span>
+                </div>
+
+                <div class="step-caption" id="stepCaption">Step 1 of 2 &middot; Complete quick verification</div>
+            </div>
+
+            <button type="button" class="unlock-btn" id="unlockBtn" aria-label="Unlock premium access">
+                <span class="btn-label" id="btnText">Continue &mdash; Step 1 of 2 &rarr;</span>
+            </button>
+
+            <div class="helper" id="helperText" aria-live="polite">Opens sponsor tab briefly, then return here</div>
+            <div class="microcopy">No signup &middot; No spam &middot; Instant access after 2 quick steps</div>
+
+            <div class="trust">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+                    Encrypted session
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12"></path>
+                        <path d="m7 10 5 5 5-5"></path>
+                        <path d="M5 21h14"></path>
+                    </svg>
+                    Direct access
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Link verified
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="hinglish-box">
+        <div class="hinglish-note">&#10024; 2 baar ad open karke step poore karein, uske baad TeraBox video unlock ho jayega! &#128293;</div>
+    </div>
+</main>
+
+<footer class="site-footer" lang="en">
+    <nav class="footer-links" aria-label="Footer">
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-copy">&copy; 2026 TeraBox Access. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+    const adLink = "https://omg10.com/4/9527084";
+
+    // Default fallback thumbnail (SVG data URI so it never breaks offline or on error)
+    const fallbackThumb = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+            <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="50%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#090d16"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#g)"/>
+            <circle cx="400" cy="225" r="110" fill="#22d3ee" fill-opacity="0.08"/>
+            <text x="400" y="340" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="22" font-weight="700">
+                TERABOX MEDIA PREVIEW
+            </text>
+        </svg>
+    `);
+
+    function getParams() {
+        const params = new URLSearchParams(window.location.search);
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
+        const rawThumb =
+            params.get("thumb") ||
+            params.get("img") ||
+            params.get("image") ||
+            params.get("poster") ||
+            hashParams.get("thumb") ||
+            hashParams.get("img") ||
+            "";
+
+        const rawTitle =
+            params.get("title") ||
+            params.get("name") ||
+            hashParams.get("title") ||
+            "";
+
+        let rawId =
+            params.get("id") ||
+            params.get("s") ||
+            hashParams.get("id") ||
+            "";
+
+        if (!rawId) {
+            const parts = window.location.pathname.split("/").filter(Boolean);
+            const lastPart = parts.length ? parts[parts.length - 1] : "";
+            if (lastPart && !lastPart.toLowerCase().endsWith(".html")) {
+                rawId = lastPart;
+            }
+        }
+
+        return {
+            linkId: rawId.trim(),
+            thumbUrl: rawThumb.trim(),
+            title: rawTitle.trim()
+        };
+    }
+
+    const { linkId, thumbUrl, title } = getParams();
+
+    const targetUrl = linkId
+        ? `https://www.1024terabox.com/s/${encodeURIComponent(linkId)}`
+        : "https://www.1024terabox.com/";
+
+    const lockerCard = document.getElementById("lockerCard");
+    const playerContainer = document.getElementById("playerContainer");
+    const thumbImg = document.getElementById("playerThumbImg");
+    const dynamicBg = document.getElementById("dynamicBg");
+    const readyText = document.getElementById("readyText");
+    const lockTitle = document.getElementById("lockTitle");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const btnText = document.getElementById("btnText");
+    const helperText = document.getElementById("helperText");
+    const stepCaption = document.getElementById("stepCaption");
+    const progressFill = document.getElementById("progressFill");
+    const node1 = document.getElementById("node1");
+    const node2 = document.getElementById("node2");
+    const label1 = document.getElementById("label1");
+    const label2 = document.getElementById("label2");
+
+    if (title) {
+        lockTitle.textContent = title;
+    }
+
+    function applyThumbnail(url) {
+        const cleanUrl = url && /^https?:\/\//i.test(url) ? url : fallbackThumb;
+        thumbImg.src = cleanUrl;
+        dynamicBg.style.backgroundImage = `url("${cleanUrl.replace(/"/g, "%22")}")`;
+    }
+
+    thumbImg.addEventListener("error", function(){
+        if (thumbImg.src !== fallbackThumb) {
+            applyThumbnail(fallbackThumb);
+        }
+    });
+
+    applyThumbnail(thumbUrl);
+
+    let clicks = 0;
+    let unlocked = false;
+
+    function openAd() {
+        window.open(adLink, "_blank", "noopener,noreferrer");
+    }
+
+    function setStepTwoState() {
+        progressFill.classList.remove("is-half");
+        progressFill.classList.add("is-half");
+        node1.classList.remove("is-active");
+        node1.classList.add("is-done");
+        node2.classList.add("is-active");
+        label1.classList.remove("is-on");
+        label2.classList.add("is-on");
+        stepCaption.textContent = "Step 2 of 2 \u00b7 One more step to unlock";
+        btnText.innerHTML = "Continue &mdash; Step 2 of 2 &rarr;";
+        helperText.textContent = "Tap once more to complete step 2 and unlock video";
+    }
+
+    function setUnlockedState() {
+        unlocked = true;
+        progressFill.classList.remove("is-half");
+        progressFill.classList.add("is-full");
+        node1.classList.remove("is-active");
+        node1.classList.add("is-done");
+        node2.classList.remove("is-active");
+        node2.classList.add("is-done");
+        readyText.textContent = "UNLOCKED";
+        lockerCard.classList.add("is-unlocked");
+        helperText.textContent = "Unlocked! Tap Play on the preview to open TeraBox";
+    }
+
+    function goToVideo() {
+        window.location.href = targetUrl;
+    }
+
+    function handleStepFlow(fromPreview) {
+        if (unlocked) {
+            goToVideo();
+            return;
+        }
+
+        if (clicks === 0) {
+            clicks = 1;
+            openAd();
+            setStepTwoState();
+            return;
+        }
+
+        if (clicks >= 1) {
+            clicks = 2;
+            openAd();
+            setUnlockedState();
+            if (fromPreview) {
+                setTimeout(goToVideo, 250);
+            }
+        }
+    }
+
+    unlockBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        handleStepFlow(false);
+    });
+
+    playerContainer.addEventListener("click", function(e){
+        e.preventDefault();
+        handleStepFlow(true);
+    });
+
+    playerContainer.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleStepFlow(true);
+        }
+    });
+
+    // Subtle floating dots on background canvas
+    const canvas = document.getElementById("bg-canvas");
+    if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext("2d");
+        const dots = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        for (let i = 0; i < 24; i++) {
+            dots.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.6,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                a: Math.random() * 0.35 + 0.1
+            });
+        }
+
+        function drawDots() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const d of dots) {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0) d.x = canvas.width;
+                if (d.x > canvas.width) d.x = 0;
+                if (d.y < 0) d.y = canvas.height;
+                if (d.y > canvas.height) d.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(125, 211, 252, ${d.a})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawDots);
+        }
+
+        drawDots();
+    }
+})();
+</script>
+
+<!-- Monetization Script -->
+<script>(function(s){s.dataset.zone='12149521',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+</body>
+</html>
